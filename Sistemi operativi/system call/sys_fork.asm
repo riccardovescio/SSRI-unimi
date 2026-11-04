@@ -7,37 +7,36 @@ SECTION .text
 
 _start:
     ; SYS_FORK
-    mov eax, 2          ; caricamento in eax del codice della system call sys_fork
-    int 80h             ; richiesta di interruzione
+    mov eax, 2          ; caricamento del codice della system call sys_fork in eax
+    int 80h             ; passa il controllo al kernel per eseguire la system call
 
     cmp eax, 0          ; confronto con 0 del risultato della fork
-    jz .child           ; controllo del risultato della fork, se risultato = 0 salta a .child
-    jg .parent          ; controllo del risultato della fork, se risultato > 0 salta a .parent
+    jz .child           ; se eax = 0 siamo nel figlio, salta a .child
+    jg .parent          ; se eax > 0 siamo nel padre, salta a .parent
 
     mov ebx, eax        ; caricamento in ebx del codice di errore della fork
-    jmp .exit           ; salto a .exit per la sys_exit
-
+    jmp .exit           ; salta a .exit per terminare il programma
 
 .child:
-    mov edx, 14         ; lunghezza in byte della stringa
-    mov ecx, strch      ; base address della variabile creata in .data
-    mov ebx, 1          ; file su cui stampare (stdout)
-    mov eax, 4          ; caricamento in eax del codice della system call sys_write
-    int 80h             ; richiesta di interruzione
+    mov edx, 13         ; numero di byte da scrivere
+    mov ecx, strch      ; base address della stringa da stampare
+    mov ebx, 1          ; file descriptor (1 = stdout)
+    mov eax, 4          ; caricamento del codice della system call sys_write in eax
+    int 80h             ; passa il controllo al kernel per eseguire la system call
 
     mov ebx, 0          ; codice d'uscita  (successo)
     jmp .exit           ; salto a .exit per la sys_exit
 
 .parent:
-    mov edx, 15         ; lunghezza in byte della stringa
-    mov ecx, strpr      ; base address della variabile creata in .data
-    mov ebx, 1          ; file su cui stampare (stdout)
-    mov eax, 4          ; caricamento in eax del codice della system call sys_write
-    int 80h             ; richiesta di interruzione
+    mov edx, 13         ; numero di byte da scrivere
+    mov ecx, strpr      ; base address della stringa da stampare
+    mov ebx, 1          ; file descriptor (1 = stdout)
+    mov eax, 4          ; caricamento del codice della system call sys_write in eax
+    int 80h             ; passa il controllo al kernel per eseguire la system call
 
     mov ebx, 0          ; codice d'uscita  (successo)
     jmp .exit           ; salto a .exit per la sys_exit
 
 .exit:
-    mov eax, 1          ; caricamento in eax del codice della system call sys_exit
-    int 80h             ; richiesta di interruzione
+    mov eax, 1          ; caricamento del codice della system call sys_exit in eax
+    int 80h             ; passa il controllo al kernel per eseguire la system call
