@@ -38,5 +38,3 @@ Per scaricare l'intera repository in locale tramite terminale:
 
 Il materiale presente nella repository è stato sviluppato a scopo didattico.<br>
 Le istruzioni specifiche per compilare, avviare o utilizzare ciascun esercizio o progetto sono disponibili nei `README.md` delle relative cartelle.
-
-
