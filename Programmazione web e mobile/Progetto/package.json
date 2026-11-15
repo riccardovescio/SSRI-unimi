@@ -11,5 +11,8 @@
   },
   "devDependencies": {
     "swagger-autogen": "^2.23.7"
+  },
+  "scripts": {
+    "start": "nodemon main.js"
   }
 }
