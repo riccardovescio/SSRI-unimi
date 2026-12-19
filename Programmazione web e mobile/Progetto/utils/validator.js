@@ -46,7 +46,6 @@ function convalida_dati(user, passwordObbligatoria = true) {
             const nomeristoranteLength = 30;
             const descrizioneristoranteLength = 200;
             const pivaLength = 11;
-            const urlLength = 200;
             const telefonoLength = 18;
             const viaLength = 50;
             const civicoLength = 8;
@@ -72,22 +71,6 @@ function convalida_dati(user, passwordObbligatoria = true) {
             }
             if (user.ristorante.piva.length > pivaLength) {
                 return 'Partita iva troppo lunga';
-            }
-
-            if (user.ristorante.url_foto) {
-                if (user.ristorante.url_foto.length > urlLength) {
-                    return 'URL della foto troppo lungo';
-                }
-
-                try {
-                    const urlFoto = new URL(user.ristorante.url_foto);
-
-                    if (urlFoto.protocol !== 'http:' && urlFoto.protocol !== 'https:') {
-                        return 'Protocollo URL non valido';
-                    }
-                } catch {
-                    return 'URL della foto non valido';
-                }
             }
 
             const telefonoRegex = /^\+?\d{8,15}$/;

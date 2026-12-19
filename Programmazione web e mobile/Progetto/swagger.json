@@ -122,7 +122,7 @@
                           },
                           "url_foto": {
                             "type": "string",
-                            "example": "https://esempio.it/foto.jpg"
+                            "example": "/uploads/1797709523041-18967681.png"
                           },
                           "telefono": {
                             "type": "string",
@@ -314,7 +314,7 @@
                           },
                           "url_foto": {
                             "type": "string",
-                            "example": "https://esempio.it/foto.jpg"
+                            "example": "/uploads/1797709523041-18967681.png"
                           },
                           "telefono": {
                             "type": "string",
@@ -1020,13 +1020,17 @@
     },
     "/meals": {
       "get": {
-        "description": "",
+        "tags": [
+          "Piatti (extra)"
+        ],
+        "summary": "Lista completa dei piatti",
+        "description": "Restituisce tutti i piatti presenti nel catalogo comune dell\\'applicazione.<br>I piatti del catalogo possono essere selezionati dai ristoratori per creare o aggiornare il proprio menu.",
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "Lista completa dei piatti del catalogo"
           },
           "500": {
-            "description": "Internal Server Error"
+            "description": "Errore interno del server"
           }
         }
       }

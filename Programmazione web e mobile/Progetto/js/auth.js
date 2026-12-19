@@ -47,7 +47,6 @@ export function getDatiForm(nomeForm) {
                     nome: form.elements['nomeristorante'].value,
                     descrizione: form.elements['descrizioneristorante'].value,
                     piva: form.elements['piva'].value,
-                    url_foto: form.elements['url'].value,
                     telefono: form.elements['telefono'].value,
                     indirizzo: {
                         via: form.elements['via'].value,
@@ -85,7 +84,6 @@ export function datiProfilo() {
                 profilo.elements['nomeristorante'].value = result.ristorante.nome;
                 profilo.elements['descrizioneristorante'].value = result.ristorante.descrizione;
                 profilo.elements['piva'].value = result.ristorante.piva;
-                profilo.elements['url'].value = result.ristorante.url_foto;
                 profilo.elements['telefono'].value = result.ristorante.telefono;
                 profilo.elements['via'].value = result.ristorante.indirizzo.via;
                 profilo.elements['civico'].value = result.ristorante.indirizzo.civico;
@@ -106,13 +104,22 @@ export function datiProfilo() {
 
 export function registra() {
     const user = getDatiForm('registrazione');
+    const formData = new FormData();
+
+    Object.entries(user).forEach(([key, value]) => {
+        if (value === undefined || value === null) return;
+        const payload = typeof value === 'object' ? JSON.stringify(value) : value;
+        formData.append(key, payload);
+    });
+
+    const fileInput = document.getElementById('immagine');
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+        formData.append('immagine', fileInput.files[0]);
+    }
 
     const options = {
         method: "POST",
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(user)
+        body: formData
     };
 
     console.log(user);
@@ -146,19 +153,32 @@ export function registra() {
             }, 3000);
 
             console.log(result);
+
+            if (fileInput) {
+                fileInput.value = '';
+            }
         }
     });
 }
 
 export function aggiorna() {
     const user = getDatiForm('utente');
+    const formData = new FormData();
+
+    Object.entries(user).forEach(([key, value]) => {
+        if (value === undefined || value === null) return;
+        const payload = typeof value === 'object' ? JSON.stringify(value) : value;
+        formData.append(key, payload);
+    });
+
+    const fileInput = document.getElementById('immagine');
+    if (fileInput && fileInput.files && fileInput.files[0]) {
+        formData.append('immagine', fileInput.files[0]);
+    }
 
     const options = {
         method: "PUT",
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(user)
+        body: formData
     };
 
     fetch("http://localhost:3000/user/" + localStorage.getItem('user_id'), options).then(response => response.json()).then(result => {
@@ -190,6 +210,10 @@ export function aggiorna() {
             }, 3000);
 
             console.log(result);
+
+            if (fileInput) {
+                fileInput.value = '';
+            }
 
             datiProfilo();
         }

@@ -5,10 +5,11 @@ dns.setServers(['1.1.1.1', '1.0.0.1']);
 
 const express = require('express');
 
+const path = require('path');
+
 const cors = require('cors');
 
 const swaggerUi = require('swagger-ui-express');
-
 const swaggerDocument = require('./swagger.json');
 
 const {
@@ -21,6 +22,7 @@ const port = process.env.PORT;
 app.use(express.json());
 app.use(cors());
 
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(express.static('.'));
 
 app.use('/swagger', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
@@ -34,4 +36,4 @@ app.listen(port, async () => {
     await setup();
 
     console.log('App listening on port ' + port + '\n');
-})
+});

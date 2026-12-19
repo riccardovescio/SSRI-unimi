@@ -10,8 +10,9 @@ const convalida_dati = require('../utils/validator');
 //                                      GESTIONE UTENTE
 // -----------------------------------------------------------------------------------------------
 
+
 async function createUser(req, res) {
-// #swagger.description = 'Registra un nuovo utente nel sistema.<br>Il tipo di registrazione varia in base al campo <b>tipologia</b> (cliente e ristorante).<br>I 2 tipi di utenti possiedono dei campi in comune (nome, cognome, email, password), inoltre un <b>cliente</b> deve fornire i dati del metodo di pagamento, mentre un <b>ristorante</b> deve fornire i dati dell\'attività, l\'indirizzo e le coordinate geografiche.'
+    // #swagger.description = 'Registra un nuovo utente nel sistema.<br>Il tipo di registrazione varia in base al campo <b>tipologia</b> (cliente e ristorante).<br>I 2 tipi di utenti possiedono dei campi in comune (nome, cognome, email, password), inoltre un <b>cliente</b> deve fornire i dati del metodo di pagamento, mentre un <b>ristorante</b> deve fornire i dati dell\'attività, l\'indirizzo e le coordinate geografiche.'
     // #swagger.tags = ['Gestione utente']
     // #swagger.summary = 'Registrazione'
     /* #swagger.requestBody = {
@@ -54,7 +55,7 @@ async function createUser(req, res) {
                                         nome: { type: "string", example: "Locanda dello sbusto" },
                                         descrizione: { type: "string", example: "Una locanda dove potrai trovare piatti disgustosi a prezzi esorbitanti" },
                                         piva: { type: "string", example: "12345678901" },
-                                        url_foto: { type: "string", example: "https://esempio.it/foto.jpg" },
+                                        url_foto: { type: "string", example: "/uploads/1797709523041-18967681.png" },
                                         telefono: { type: "string", example: "3333333333" },
                                         indirizzo: {
                                             type: "object",
@@ -87,6 +88,21 @@ async function createUser(req, res) {
 
     const type = req.body.tipologia;
 
+    let pagamento;
+    let ristoranteInput;
+
+    try {
+        pagamento = typeof req.body.pagamento === 'string'
+            ? JSON.parse(req.body.pagamento)
+            : req.body.pagamento;
+        
+            ristoranteInput = typeof req.body.ristorante === 'string'
+            ? JSON.parse(req.body.ristorante)
+            : req.body.ristorante;
+    } catch (e) {
+        return res.status(400).json({ error: 'Dati JSON malformati' });
+    }
+
     let user;
 
     if (type == "cliente") {
@@ -97,14 +113,16 @@ async function createUser(req, res) {
             password: req.body.password,
             tipologia: req.body.tipologia,
             pagamento: {
-                numerocarta: req.body.pagamento.numerocarta.trim(),
-                scadenza: req.body.pagamento.scadenza.trim(),
-                cvv: req.body.pagamento.cvv.trim()
+                numerocarta: pagamento.numerocarta.trim(),
+                scadenza: pagamento.scadenza.trim(),
+                cvv: pagamento.cvv.trim()
             }
         };
     }
     else {
         if (type == "ristorante") {
+            const filePath = req.file ? `/uploads/${req.file.filename}` : "";
+
             user = {
                 nome: req.body.nome.trim(),
                 cognome: req.body.cognome.trim(),
@@ -112,19 +130,19 @@ async function createUser(req, res) {
                 password: req.body.password,
                 tipologia: req.body.tipologia,
                 ristorante: {
-                    nome: req.body.ristorante.nome.trim(),
-                    descrizione: req.body.ristorante.descrizione.trim(),
-                    piva: req.body.ristorante.piva.trim(),
-                    url_foto: req.body.ristorante.url_foto?.trim() || "",
-                    telefono: req.body.ristorante.telefono.trim(),
+                    nome: ristoranteInput.nome.trim(),
+                    descrizione: ristoranteInput.descrizione.trim(),
+                    piva: ristoranteInput.piva.trim(),
+                    url_foto: filePath,
+                    telefono: ristoranteInput.telefono.trim(),
                     indirizzo: {
-                        via: req.body.ristorante.indirizzo.via.trim(),
-                        civico: req.body.ristorante.indirizzo.civico.trim(),
-                        citta: req.body.ristorante.indirizzo.citta.trim()
+                        via: ristoranteInput.indirizzo.via.trim(),
+                        civico: ristoranteInput.indirizzo.civico.trim(),
+                        citta: ristoranteInput.indirizzo.citta.trim()
                     },
                     coordinate: {
-                        lat: parseFloat(req.body.ristorante.coordinate.latitudine),
-                        lng: parseFloat(req.body.ristorante.coordinate.longitudine)
+                        lat: parseFloat(ristoranteInput.coordinate.latitudine),
+                        lng: parseFloat(ristoranteInput.coordinate.longitudine)
                     }
                 }
             };
@@ -133,7 +151,7 @@ async function createUser(req, res) {
 
     const errore = convalida_dati(user, true);
     if (errore) {
-        return res.status(400).json( { error: errore } );
+        return res.status(400).json({ error: errore });
     }
 
     user.password = await bcrypt.hash(user.password, BCRYPT_ROUNDS);
@@ -259,7 +277,7 @@ async function updateUser(req, res) {
                                         nome: { type: "string", example: "Locanda dello sbusto" },
                                         descrizione: { type: "string", example: "Una locanda dove potrai trovare piatti disgustosi a prezzi esorbitanti" },
                                         piva: { type: "string", example: "12345678901" },
-                                        url_foto: { type: "string", example: "https://esempio.it/foto.jpg" },
+                                        url_foto: { type: "string", example: "/uploads/1797709523041-18967681.png" },
                                         telefono: { type: "string", example: "3333333333" },
                                         indirizzo: {
                                             type: "object",
@@ -299,60 +317,17 @@ async function updateUser(req, res) {
 
     const type = req.body.tipologia;
 
-    let user;
-
-    if (type == "cliente") {
-        user = {
-            nome: req.body.nome.trim(),
-            cognome: req.body.cognome.trim(),
-            email: req.body.email.trim(),
-            password: req.body.password,
-            tipologia: req.body.tipologia,
-            pagamento: {
-                numerocarta: req.body.pagamento.numerocarta.trim(),
-                scadenza: req.body.pagamento.scadenza.trim(),
-                cvv: req.body.pagamento.cvv.trim()
-            }
-        };
-    }
-    else {
-        if (type == "ristorante") {
-            user = {
-                nome: req.body.nome.trim(),
-                cognome: req.body.cognome.trim(),
-                email: req.body.email.trim(),
-                password: req.body.password,
-                tipologia: req.body.tipologia,
-                ristorante: {
-                    nome: req.body.ristorante.nome.trim(),
-                    descrizione: req.body.ristorante.descrizione.trim(),
-                    piva: req.body.ristorante.piva.trim(),
-                    url_foto: req.body.ristorante.url_foto?.trim() || "",
-                    telefono: req.body.ristorante.telefono.trim(),
-                    indirizzo: {
-                        via: req.body.ristorante.indirizzo.via.trim(),
-                        civico: req.body.ristorante.indirizzo.civico.trim(),
-                        citta: req.body.ristorante.indirizzo.citta.trim()
-                    },
-                    coordinate: {
-                        lat: parseFloat(req.body.ristorante.coordinate.latitudine),
-                        lng: parseFloat(req.body.ristorante.coordinate.longitudine)
-                    }
-                }
-            };
-        }
-    }
-
-    const errore = convalida_dati(user, false);
-    if (errore) {
-        return res.status(400).json( { error: errore } );
-    }
-
-    if (typeof user.password === "string" && user.password.length > 0) {
-        user.password = await bcrypt.hash(user.password, BCRYPT_ROUNDS);
-    }
-    else {
-        delete user.password;
+    let pagamento;
+    let ristoranteInput;
+    try {
+        pagamento = typeof req.body.pagamento === 'string'
+            ? JSON.parse(req.body.pagamento)
+            : req.body.pagamento;
+        ristoranteInput = typeof req.body.ristorante === 'string'
+            ? JSON.parse(req.body.ristorante)
+            : req.body.ristorante;
+    } catch (e) {
+        return res.status(400).json({ error: 'Dati JSON malformati' });
     }
 
     let client;
@@ -361,28 +336,80 @@ async function updateUser(req, res) {
         client = await MongoClient.connect(process.env.MONGOURL);
         const coll = client.db(process.env.DB_NAME).collection(process.env.COLL_USERS);
 
-        const result = await coll.updateOne(
-            {
-                _id: { $eq: new ObjectID(id) }
-            },
-            {
-                $set: user
-            }
-        )
-
-        if (result.matchedCount == 0) {
+        const utenteEsistente = await coll.findOne({ _id: { $eq: new ObjectID(id) } });
+        if (!utenteEsistente) {
             return res.status(404).json({ error: 'Utente non trovato' });
         }
 
-        res.status(200).json({ message: 'Dati aggiornati con successo' });
+        let user;
 
+        if (type == "cliente") {
+            user = {
+                nome: req.body.nome.trim(),
+                cognome: req.body.cognome.trim(),
+                email: req.body.email.trim(),
+                password: req.body.password,
+                tipologia: req.body.tipologia,
+                pagamento: {
+                    numerocarta: pagamento.numerocarta.trim(),
+                    scadenza: pagamento.scadenza.trim(),
+                    cvv: pagamento.cvv.trim()
+                }
+            };
+        } else if (type == "ristorante") {
+            const fotoAttuale = utenteEsistente.ristorante?.url_foto || "";
+            const filePath = req.file ? `/uploads/${req.file.filename}` : fotoAttuale;
+
+            user = {
+                nome: req.body.nome.trim(),
+                cognome: req.body.cognome.trim(),
+                email: req.body.email.trim(),
+                password: req.body.password,
+                tipologia: req.body.tipologia,
+                ristorante: {
+                    nome: ristoranteInput.nome.trim(),
+                    descrizione: ristoranteInput.descrizione.trim(),
+                    piva: ristoranteInput.piva.trim(),
+                    url_foto: filePath,
+                    telefono: ristoranteInput.telefono.trim(),
+                    indirizzo: {
+                        via: ristoranteInput.indirizzo.via.trim(),
+                        civico: ristoranteInput.indirizzo.civico.trim(),
+                        citta: ristoranteInput.indirizzo.citta.trim()
+                    },
+                    coordinate: {
+                        lat: parseFloat(ristoranteInput.coordinate.latitudine),
+                        lng: parseFloat(ristoranteInput.coordinate.longitudine)
+                    }
+                }
+            };
+        } else {
+            return res.status(400).json({ error: 'Tipologia utente non valida' });
+        }
+
+        const errore = convalida_dati(user, false);
+        if (errore) {
+            return res.status(400).json({ error: errore });
+        }
+
+        if (typeof user.password === "string" && user.password.length > 0) {
+            user.password = await bcrypt.hash(user.password, BCRYPT_ROUNDS);
+        } else {
+            delete user.password;
+        }
+
+        await coll.updateOne(
+            { _id: { $eq: new ObjectID(id) } },
+            { $set: user }
+        );
+
+        res.status(200).json({ message: 'Dati aggiornati con successo' });
     } catch (error) {
         console.error(error);
 
         if (error.code == 11000) {
             res.status(409).json({ error: "Email già in uso" });
-        }
-        else {
+        } else {
             res.status(500).json({ error: 'Errore interno del server' });
         }
     } finally {

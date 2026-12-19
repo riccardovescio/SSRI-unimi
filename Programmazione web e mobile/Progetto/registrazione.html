@@ -167,15 +167,6 @@
                                 <span class="input-group-text">CVV</span>
                                 <input type="text" name="cvv" maxlength="3" class="form-control">
                             </div>
-
-                            <div class="row g-3">
-                                <div class="col-lg">
-                                    <button type="button" class="btn btn-success d-flex mx-auto" onclick="registra();">
-                                        <i class="bi bi-person-plus-fill"></i>
-                                        Registrati
-                                    </button>
-                                </div>
-                            </div>
                         </div>
 
                         <!-- Dati ristorante -->
@@ -193,6 +184,13 @@
                                 <input type="text" name="nomeristorante" maxlength="30" class="form-control">
                             </div>
 
+                            <div class="input-group mb-3">
+                                <label class="input-group-text" for="immagine">
+                                    Immagine ristorante
+                                </label>
+                                <input type="file" class="form-control" id="immagine" name="immagine" accept="image/jpeg,image/png,image/webp">
+                            </div>
+
                             <div class="form-floating mb-3">
                                 <textarea name="descrizioneristorante" class="form-control" placeholder="Inserisci descrizione" id="floatingTextarea2" maxlength="200" style="height: 100px"></textarea>
                                 <label for="floatingTextarea2">
@@ -205,13 +203,6 @@
                                     Partita IVA
                                 </span>
                                 <input type="text" name="piva" maxlength="11" class="form-control">
-                            </div>
-
-                            <div class="input-group mb-3">
-                                <span class="input-group-text" style="width: 9rem;">
-                                    URL Immagine
-                                </span>
-                                <input type="text" name="url" maxlength="200" class="form-control">
                             </div>
 
                             <h5 class="fs-6">
@@ -264,14 +255,14 @@
                                 </span>
                                 <input type="text" name="lng" maxlength="10" class="form-control">
                             </div>
+                        </div>
 
-                            <div class="row g-3">
-                                <div class="col-lg">
-                                    <button type="button" class="btn btn-success d-flex mx-auto" onclick="registra();">
-                                        <i class="bi bi-person-plus-fill"></i>
-                                        Registrati
-                                    </button>
-                                </div>
+                        <div class="row g-3">
+                            <div class="col-lg">
+                                <button type="button" class="btn btn-success d-flex mx-auto" onclick="registra();">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                    Registrati
+                                </button>
                             </div>
                         </div>
                     </form>
