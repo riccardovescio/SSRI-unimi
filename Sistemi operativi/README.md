@@ -45,6 +45,18 @@ simulazione della traduzione degli indirizzi di memoria, registri base-bound e a
 - Paging ([`vm-paging`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-paging)):
 simulazione della traduzione degli indirizzi virtuali in indirizzi fisici tramite l'uso della tabella delle pagine (page table), scomposizione in VPN e offset, e gestione dei riferimenti di memoria.
 
+- Meccanismi di traduzione e TLB ([`vm-mechanism`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-mechanism)):
+simula il funzionamento del TLB nella traduzione degli indirizzi virtuali, l'impatto dell'hit rate e le prestazioni di accesso alla memoria.
+
+- Tabelle delle pagine compatte ([`vm-smalltables`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-smalltables)):
+simula l'uso di strutture di paginazione multilivello per ridurre l'overhead di memoria nella traduzione degli indirizzi.
+
+- Oltre la memoria fisica ([`vm-beyondphys`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-beyondphys)):
+simula l'esecuzione di processi oltre la RAM fisica tramite swap su disco, gestione dei page fault e caricamento delle pagine.
+
+- Politiche di rimpiazzamento ([`vm-beyondphys-policy`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-beyondphys-policy)):
+simula le politiche di sostituzione delle pagine (come FIFO, LRU, OPT e Clock) per confrontare hit rate, miss e page fault.
+
 <br>
 
 > **Nota**: Per lanciare gli emulatori, è necessario clonare la repository ufficiale di supporto (`git clone URL_REPO`) e avviare i rispettivi script Python passando i parametri desiderati (es. `python nome.py -h` per visualizzare la guida).
