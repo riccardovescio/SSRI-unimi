@@ -26,6 +26,12 @@ Gli emulatori permettono di svolgere esercizi in modo interattivo e di osservare
 [Remzi Arpaci-Dusseau OS](https://github.com/remzi-arpacidusseau/ostep-homework)
 
 ### Virtualizzazione della CPU
+- Introduzione ai processi ([`cpu-intro`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-intro)):
+simula l'esecuzione dei processi, le transizioni di stato (ready, running, blocked) e l'interazione con le operazioni di I/O.
+
+- API dei processi ([`cpu-api`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-api)):
+simula l'utilizzo delle system call per la gestione dei processi (creazione, attesa, sostituzione e comunicazione, come `fork`, `wait`, `exec` e pipe).
+
 - CPU Scheduling ([`cpu-sched`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-sched)):
 simula il comportamento dei principali algoritmi di scheduling (FIFO, SJF, RR) per l'analisi delle metriche di performance (turnaround, risposta, attesa).
 
