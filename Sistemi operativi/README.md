@@ -57,6 +57,13 @@ simula l'esecuzione di processi oltre la RAM fisica tramite swap su disco, gesti
 - Politiche di rimpiazzamento ([`vm-beyondphys-policy`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/vm-beyondphys-policy)):
 simula le politiche di sostituzione delle pagine (come FIFO, LRU, OPT e Clock) per confrontare hit rate, miss e page fault.
 
+### Persistenza e file system
+- Dischi e I/O ([`file-disks`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-disks)):
+simula il comportamento di un disco e le politiche di scheduling delle richieste di I/O (come SSTF, SATF e BS) per valutare tempi di seek, rotazione e throughput.
+
+- Implementazione del file system ([`file-implementation`](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/file-implementation)):
+simula un file system simile a VSFS (inode, data bitmap, inode bitmap e blocchi dati) per analizzare allocazione, frammentazione e operazioni su file e directory.
+
 <br>
 
 > **Nota**: Per lanciare gli emulatori, è necessario clonare la repository ufficiale di supporto (`git clone URL_REPO`) e avviare i rispettivi script Python passando i parametri desiderati (es. `python nome.py -h` per visualizzare la guida).
