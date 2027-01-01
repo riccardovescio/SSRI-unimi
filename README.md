@@ -1,40 +1,29 @@
-# SSRI-unimi
-
-Repository contenente esercizi, laboratori e progetti sviluppati durante il corso di laurea triennale in sicurezza dei sistemi e delle reti informatiche presso l'Università degli Studi di Milano.
-
 <div align="center">
-    <img src="https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white">
-    <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
-    <img src="https://img.shields.io/badge/Assembly-6E4C13?style=flat-square&logo=assemblyscript&logoColor=white">
-    <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white">
-    <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white">
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black">
-    <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white">
-    <img src="https://img.shields.io/badge/MongoDB-4EA94B?style=flat-square&logo=mongodb&logoColor=white">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white">
+
+<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=riccardovescio"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/neofetch?username=riccardovescio&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F101594872%3Fu%3Dbbaa20455fe27d1a91d3b499416e7837ba5d74b1%26v%3D4&role=Frontend+or+full-stack+engineer&mode=light" />
+  <img src="https://www.gitskins.com/api/section/neofetch?username=riccardovescio&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F101594872%3Fu%3Dbbaa20455fe27d1a91d3b499416e7837ba5d74b1%26v%3D4&role=Frontend+or+full-stack+engineer&mode=dark" width="100%" alt="Riccardo Vescio: neofetch-style profile card" />
+</picture></a>
+
 </div>
 
-## Contenuto
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/term-list?username=riccardovescio&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/term-list?username=riccardovescio&mode=dark&v=2026-11-11" width="100%" alt="Riccardo Vescio's projects" />
+</picture>
 
-La repository è organizzata per insegnamento.
-Ogni cartella principale contiene il materiale relativo al rispettivo corso e dispone di un file `README.md` con maggiori dettagli sulla struttura, sulle tecnologie utilizzate e sulle modalità di compilazione ed esecuzione dei progetti.
+[SSRI-unimi](https://github.com/riccardovescio/SSRI-unimi) · [Polo-Tecnologico](https://github.com/riccardovescio/Polo-Tecnologico) · [4-bit-adder](https://github.com/riccardovescio/4-bit-adder) · [Arduino-XCOM](https://github.com/riccardovescio/Arduino-XCOM)
 
-| Cartella | Descrizione |
-|---|---|
-| [`Algoritmi-e-strutture-dati/`](./Algoritmi%20e%20strutture%20dati/) | Esercizi in C |
-| [`Programmazione/`](./Programmazione/) | Esercizi in C e Java + Progetto finale |
-| [`Programmazione-web-e-mobile/`](./Programmazione%20web%20e%20mobile/) | Esercizi per lo sviluppo web + Progetto finale |
-| [`Sistemi-operativi/`](./Sistemi%20operativi/) | Esercizi in assembly |
-| [`Statistica-e-analisi-dei-dati/`](./Statistica%20e%20analisi%20dei%20dati/) | Esercizi in python |
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/term-stack?username=riccardovescio&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/term-stack?username=riccardovescio&mode=dark&v=2026-11-11" width="100%" alt="Languages: HTML, JavaScript, C, Java, SWIG, Assembly" />
+</picture>
 
-## Download della repository
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/term-log?username=riccardovescio&mode=light&v=2026-11-11" />
+  <img src="https://www.gitskins.com/api/section/term-log?username=riccardovescio&mode=dark&v=2026-11-11" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
+</picture>
 
-Per scaricare l'intera repository in locale tramite terminale:
+<p align="center"><code>~/links</code> &nbsp; <a href="https://github.com/riccardovescio">GitHub</a> &nbsp;·&nbsp; <a href="https://riccardovescio.altervista.org">Website</a></p>
 
-```bash
-> git clone https://github.com/Richard-VR0/SSRI-unimi
-```
-## Note e utilizzo
-
-Il materiale presente nella repository è stato sviluppato a scopo didattico.<br>
-Le istruzioni specifiche per compilare, avviare o utilizzare ciascun esercizio o progetto sono disponibili nei `README.md` delle relative cartelle.
+<p align="center"><sub>Riccardo Vescio · Neofetch card generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=riccardovescio">GitSkins</a></sub></p>
